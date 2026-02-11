@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Forex Signage Centered - Fixed</title>
+
+<link rel="stylesheet" href="https://www.ifcmarkets.com/css/widget/live_quotes_ifc_widget_scroll.css">
+<link rel="stylesheet" href="https://www.ifcmarkets.com/css/front/quotesline.css">
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    width: 4160px;
+    height: 312px;
+    overflow: hidden;
+    background: #000;
+}
+
+/* SCREEN */
+#screen {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+/* ZOOMED CONTENT */
+#zoom-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    /* 
+       To fill the 4160px screen while zoomed by 20x, 
+       the base width must be 4160 / 20 = 208px.
+    */
+    width: 208px; 
+    zoom: 20;
+    transform: translateY(-50%);
+}
+
+/* FORCE WIDTH */
+#ifc_widgetlivequotes_scrl,
+.ifc_widgetlivequotes_scrl {
+    width: 100% !important;
+}
+
+/* Ensure the scroller container takes full width */
+.live_quotations {
+    width: 100% !important;
+}
+
+/* REMOVE IFC BRAND */
+#ifc_nedlivequotes_scrl {
+    display: none !important;
+}
+
+/* THICK TEXT */
+#scroller * {
+    font-weight: 800 !important;
+    letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="screen">
+    <div id="zoom-wrapper">
+        <div id="ifc_widgetlivequotes_scrl" class="ifc_widgetlivequotes_scrl">
+            <div class="live_quotations" id="scroller_container">
+                <div id="scroller"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var lang_lqs = 'en';
+var hname_lqs = "www.ifcmarkets.com";
+var instrument_list = "EURUSD,GBPUSD,USDJPY,AUDUSD,USDCHF,USDCAD,XAUUSD,XAGUSD";
+
+var vi = document.createElement('script');
+vi.type = 'text/javascript';
+vi.async = true;
+vi.src = 'https://www.ifcmarkets.com/js/live_quotes_ifc_widget_scroll.js';
+document.body.appendChild(vi);
+</script>
+
+</body>
+</html>
